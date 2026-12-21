@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>guni-games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #fffdf7;
@@ -12,6 +15,7 @@
       --card-1: #ff5c8a; /* 5mm上: ピンク */
       --card-2: #00c2a8; /* usotsukanaide: ミント */
       --card-3: #ffbe0b; /* NAMI: イエロー */
+      --card-4: #7c5cff; /* SAVE THE FOOD: パープル */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -31,18 +35,39 @@
       text-align: center;
       margin-bottom: 2.2rem;
     }
-    h1 {
+    .logo-wrap {
+      position: relative;
       display: inline-block;
-      font-size: 2.1rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+    h1 {
+      font-family: "Dela Gothic One", sans-serif;
+      font-size: 2.15rem;
+      letter-spacing: -0.03em;
       background: #fff;
       border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 0.25rem 1.2rem;
+      box-shadow: 5px 5px 0 var(--ink), 9px 9px 0 #ffbe0b;
+      padding: 0.25rem 1.25rem;
       border-radius: 14px;
-      transform: rotate(-1.5deg);
-      margin-bottom: 0.8rem;
+      transform: rotate(-2deg);
+      transition: transform 0.14s ease;
+    }
+    .logo-wrap:active h1 {
+      transform: rotate(0deg) translate(2px, 2px);
+    }
+    .logo-tag {
+      position: absolute;
+      top: -10px;
+      right: -14px;
+      background: #ff5c8a;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.1rem 0.55rem;
+      transform: rotate(10deg);
+      box-shadow: 2px 2px 0 var(--ink);
     }
     header p {
       color: var(--muted);
@@ -83,6 +108,7 @@
     .card-1 .badge { background: #ffd6e2; }
     .card-2 .badge { background: #c2f5ee; }
     .card-3 .badge { background: #fff0b3; }
+    .card-4 .badge { background: #e4dcff; }
 
     .card h2 {
       font-size: 1.35rem;
@@ -111,6 +137,7 @@
     .card-1 .play-btn { background: var(--card-1); color: #fff; }
     .card-2 .play-btn { background: var(--card-2); }
     .card-3 .play-btn { background: var(--card-3); }
+    .card-4 .play-btn { background: var(--card-4); color: #fff; }
 
     .play-btn:active {
       transform: translate(2px, 2px);
@@ -137,7 +164,10 @@
 <body>
   <div class="wrap">
     <header>
-      <h1>guni-games</h1>
+      <div class="logo-wrap">
+        <h1>guni-games</h1>
+        <span class="logo-tag">10SEC</span>
+      </div>
       <p>1プレイ10秒のブラウザゲーム</p>
     </header>
     <main class="games">
@@ -152,8 +182,8 @@
       <article class="card card-2">
         <div>
           <span class="badge">音声・音程</span>
-          <h2>私に嘘はつかないでぇゲーム</h2>
-          <p>正しい「私に嘘はつかないでぇ」を当てるゲーム</p>
+          <h2>usotsukanaide</h2>
+          <p>正しい「私に嘘はつかないで」を当てるゲーム</p>
         </div>
         <a class="play-btn" href="https://gstrikest.github.io/usotsukanaide/">あそぶ</a>
       </article>
@@ -164,6 +194,14 @@
           <p>とある航海士の部屋を壊すゲーム</p>
         </div>
         <a class="play-btn" href="https://gstrikest.github.io/Nami/">あそぶ</a>
+      </article>
+      <article class="card card-4">
+        <div>
+          <span class="badge">駆け引き</span>
+          <h2>SAVE THE FOOD</h2>
+          <p>空腹の囚人に、何も食べさせるな！</p>
+        </div>
+        <a class="play-btn" href="https://gstrikest.github.io/savefood/">あそぶ</a>
       </article>
     </main>
     <footer><a href="https://x.com/piyostrike" target="_blank" rel="noopener">@piyostrike</a></footer>

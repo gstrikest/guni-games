@@ -16,6 +16,7 @@
       --card-2: #00c2a8; /* usotsukanaide: ミント */
       --card-3: #ffbe0b; /* NAMI: イエロー */
       --card-4: #7c5cff; /* SAVE THE FOOD: パープル */
+      --card-5: #2b8cff; /* 42: スカイブルー */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -109,6 +110,7 @@
     .card-2 .badge { background: #c2f5ee; }
     .card-3 .badge { background: #fff0b3; }
     .card-4 .badge { background: #e4dcff; }
+    .card-5 .badge { background: #d6eaff; }
 
     .card h2 {
       font-size: 1.35rem;
@@ -138,6 +140,7 @@
     .card-2 .play-btn { background: var(--card-2); }
     .card-3 .play-btn { background: var(--card-3); }
     .card-4 .play-btn { background: var(--card-4); color: #fff; }
+    .card-5 .play-btn { background: var(--card-5); color: #fff; }
 
     .play-btn:active {
       transform: translate(2px, 2px);
@@ -182,7 +185,7 @@
       <article class="card card-2">
         <div>
           <span class="badge">音声・音程</span>
-          <h2>U.S.O</h2>
+          <h2>usotsukanaide</h2>
           <p>正しい「私に嘘はつかないで」を当てるゲーム</p>
         </div>
         <a class="play-btn" href="https://gstrikest.github.io/usotsukanaide/">あそぶ</a>
@@ -199,9 +202,17 @@
         <div>
           <span class="badge">駆け引き</span>
           <h2>SAVE THE FOOD</h2>
-          <p>空腹の囚人に、何も食べさせるな！</p>
+          <p>空腹の囚人を煽ってギリギリでひっくり返すゲーム</p>
         </div>
         <a class="play-btn" href="https://gstrikest.github.io/savefood/">あそぶ</a>
+      </article>
+      <article class="card card-5">
+        <div>
+          <span class="badge">タイミング</span>
+          <h2>42</h2>
+          <p>紙を42回折って月に届くゲーム</p>
+        </div>
+        <a class="play-btn" href="https://gstrikest.github.io/42/">あそぶ</a>
       </article>
     </main>
     <footer><a href="https://x.com/piyostrike" target="_blank" rel="noopener">@piyostrike</a></footer>

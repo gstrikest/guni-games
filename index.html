@@ -1,232 +1,1999 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>guni-games</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #fffdf7;
-      --ink: #1a1a1a;
-      --muted: #555;
-      --card-1: #ff5c8a; /* 5mm上: ピンク */
-      --card-2: #00c2a8; /* usotsukanaide: ミント */
-      --card-3: #ffbe0b; /* NAMI: イエロー */
-      --card-4: #7c5cff; /* SAVE THE FOOD: パープル */
-      --card-5: #2b8cff; /* 42: スカイブルー */
-      --card-6: #ff7a2f; /* TUKKOMI: オレンジ */
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(#e5e0d5 1.5px, transparent 1.5px);
-      background-size: 20px 20px;
-      color: var(--ink);
-      line-height: 1.6;
-      padding: 2.2rem 1rem 4rem;
-    }
-    .wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 2.2rem;
-    }
-    .logo-wrap {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 0.85rem;
-    }
-    h1 {
-      font-family: "Dela Gothic One", sans-serif;
-      font-size: 2.15rem;
-      letter-spacing: -0.03em;
-      background: #fff;
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink), 9px 9px 0 #ffbe0b;
-      padding: 0.25rem 1.25rem;
-      border-radius: 14px;
-      transform: rotate(-2deg);
-      transition: transform 0.14s ease;
-    }
-    .logo-wrap:active h1 {
-      transform: rotate(0deg) translate(2px, 2px);
-    }
-    .logo-tag {
-      position: absolute;
-      top: -10px;
-      right: -14px;
-      background: #ff5c8a;
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 900;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 0.1rem 0.55rem;
-      transform: rotate(10deg);
-      box-shadow: 2px 2px 0 var(--ink);
-    }
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-    .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.4rem;
-    }
-    .card {
-      background: #ffffff;
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      padding: 1.35rem;
-      box-shadow: 6px 6px 0 var(--ink);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.15rem;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 8px 8px 0 var(--ink);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      padding: 0.15rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.65rem;
-    }
-    .card-1 .badge { background: #ffd6e2; }
-    .card-2 .badge { background: #c2f5ee; }
-    .card-3 .badge { background: #fff0b3; }
-    .card-4 .badge { background: #e4dcff; }
-    .card-5 .badge { background: #d6eaff; }
-    .card-6 .badge { background: #ffe0cc; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TUKKOMI</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1a1a1a;
+    --accent: #d62828;
+    --danger: #e63946;
+    --panel: #ffffff;
+  }
 
-    .card h2 {
-      font-size: 1.35rem;
-      font-weight: 900;
-      margin-bottom: 0.35rem;
-      line-height: 1.3;
-    }
-    .card p {
-      font-size: 0.92rem;
-      color: #333;
-      font-weight: 500;
-    }
-    .play-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 900;
-      font-size: 1rem;
-      padding: 0.75rem 1rem;
-      border: 3px solid var(--ink);
-      border-radius: 12px;
-      box-shadow: 3px 3px 0 var(--ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-    .card-1 .play-btn { background: var(--card-1); color: #fff; }
-    .card-2 .play-btn { background: var(--card-2); }
-    .card-3 .play-btn { background: var(--card-3); }
-    .card-4 .play-btn { background: var(--card-4); color: #fff; }
-    .card-5 .play-btn { background: var(--card-5); color: #fff; }
-    .card-6 .play-btn { background: var(--card-6); color: #fff; }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    touch-action: manipulation;
+  }
 
-    .play-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
-    }
-    footer {
-      margin-top: 2.5rem;
-      text-align: center;
-    }
-    footer a {
-      display: inline-block;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--ink);
-      text-decoration: none;
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      padding: 0.35rem 1rem;
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-  </style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "PingFang SC", "Microsoft YaHei", "Apple SD Gothic Neo", "Noto Sans KR", "Yu Gothic", sans-serif;
+    overflow: hidden;
+  }
+
+  #app {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at 50% 35%, #fffdf8 0%, #eae4d6 100%);
+    overflow: hidden;
+    transition: background 0.35s ease;
+  }
+
+  /* 言語別テーマ背景（シルエットの視認性を保つためうっすら重ねる） */
+  #app::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+    background-repeat: repeat;
+    transition: opacity 0.35s ease, background-image 0.35s ease;
+  }
+
+  #app[data-lang="ja"] {
+    background: radial-gradient(circle at 50% 25%, #fffaf2 0%, #f3e4d8 65%, #e8d3c8 100%);
+  }
+  #app[data-lang="ja"]::before {
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='0' y='0' width='32' height='64' fill='%23d62828' fill-opacity='0.14'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%23b56576' stroke-opacity='0.35' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-size: 64px 64px;
+  }
+
+  #app[data-lang="zh"] {
+    background: radial-gradient(circle at 50% 25%, #fff8eb 0%, #f9e3c6 65%, #f0c9a8 100%);
+  }
+  #app[data-lang="zh"]::before {
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 24h48M24 0v48' stroke='%23c83e37' stroke-opacity='0.35' stroke-width='1.2'/%3E%3Crect x='16' y='16' width='16' height='16' fill='none' stroke='%23d4a017' stroke-opacity='0.45' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size: 48px 48px;
+  }
+
+  #app[data-lang="en"] {
+    background: radial-gradient(circle at 50% 25%, #f4faff 0%, #dcebf7 68%, #c6dced 100%);
+  }
+  #app[data-lang="en"]::before {
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48' viewBox='0 0 72 48'%3E%3Cpath d='M0 48L18 18L36 48L54 14L72 48Z' fill='%234a7c9b' fill-opacity='0.22'/%3E%3C/svg%3E");
+    background-size: 72px 48px;
+  }
+
+  #app[data-lang="ko"] {
+    background: radial-gradient(circle at 50% 25%, #fff7f3 0%, #fde4d8 68%, #f8d0c0 100%);
+  }
+  #app[data-lang="ko"]::before {
+    opacity: 0.22;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Ccircle cx='14' cy='14' r='4.5' fill='%23f28b30' fill-opacity='0.35'/%3E%3Ccircle cx='42' cy='42' r='3' fill='%2388b04b' fill-opacity='0.3'/%3E%3Cpath d='M0 28h56M28 0v56' stroke='%23e5989b' stroke-opacity='0.22' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 56px 56px;
+  }
+
+  #app[data-lang="es"] {
+    background: radial-gradient(circle at 50% 25%, #f5f3ff 0%, #e4f3f0 66%, #d4e2f7 100%);
+  }
+  #app[data-lang="es"]::before {
+    opacity: 0.24;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60' viewBox='0 0 80 60'%3E%3Ccircle cx='16' cy='16' r='2' fill='%236c63ff' fill-opacity='0.45'/%3E%3Cellipse cx='56' cy='38' rx='10' ry='3.5' fill='none' stroke='%232a9d8f' stroke-opacity='0.4' stroke-width='1.4'/%3E%3Ccircle cx='56' cy='35.5' r='4' fill='%232a9d8f' fill-opacity='0.25'/%3E%3C/svg%3E");
+    background-size: 80px 60px;
+  }
+
+  #app[data-lang="id"] {
+    background: radial-gradient(circle at 50% 25%, #fffcf2 0%, #dff2ec 68%, #c7e5df 100%);
+  }
+  #app[data-lang="id"]::before {
+    opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cpath d='M26 4L48 26L26 48L4 26Z' fill='none' stroke='%231d7874' stroke-opacity='0.35' stroke-width='1.4'/%3E%3Ccircle cx='26' cy='26' r='5' fill='none' stroke='%23c89d54' stroke-opacity='0.45' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-size: 52px 52px;
+  }
+
+  /* 画面揺れ・フラッシュ演出 */
+  .shake {
+    animation: shake 0.28s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  .shake-strong {
+    animation: shakeStrong 0.42s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-2px, 0, 0); }
+    20%, 80% { transform: translate3d(3px, 1px, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, -1px, 0); }
+    40%, 60% { transform: translate3d(4px, 1px, 0); }
+  }
+  @keyframes shakeStrong {
+    10%, 90% { transform: translate3d(-6px, 2px, 0) rotate(-0.8deg); }
+    20%, 80% { transform: translate3d(8px, -2px, 0) rotate(0.8deg); }
+    30%, 50%, 70% { transform: translate3d(-10px, 3px, 0) rotate(-1.2deg); }
+    40%, 60% { transform: translate3d(10px, -3px, 0) rotate(1.2deg); }
+  }
+
+  #flash {
+    position: fixed;
+    inset: 0;
+    background: #ff2a2a;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+  }
+  #flash.active {
+    animation: flashAnim 0.25s ease-out;
+  }
+  @keyframes flashAnim {
+    0% { opacity: 0.42; }
+    100% { opacity: 0; }
+  }
+
+  /* ヘッダー（常にオーバーレイより前面で確実に押せるように z-index: 30） */
+  header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 12px 4px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    z-index: 30;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    background: rgba(26, 26, 26, 0.08);
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #scoreDisplay {
+    font-size: 14px;
+  }
+  .bgm-btn {
+    appearance: none;
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .bgm-btn.muted {
+    background: rgba(26, 26, 26, 0.08);
+    color: #666;
+    border-color: rgba(26, 26, 26, 0.35);
+  }
+
+  .lang-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(26, 26, 26, 0.08);
+    padding: 3px;
+    border-radius: 999px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    transition: opacity 0.2s;
+  }
+  .lang-group.locked {
+    opacity: 0.45;
+  }
+  .lang-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .lang-btn.active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .lang-btn:disabled {
+    cursor: not-allowed;
+  }
+
+  /* ステージ（シルエット＋セリフ＋すぐ下にボタン） */
+  #stage {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 max(16px, env(safe-area-inset-bottom));
+    z-index: 1;
+  }
+
+  #speakerWrap {
+    position: relative;
+    width: 240px;
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  #speakerSvg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));
+  }
+
+  .talking #bodyGroup { animation: talkBounce 0.16s infinite alternate ease-in-out; }
+  .talking #head { animation: headBob 0.14s infinite alternate ease-in-out; }
+  .talking #armL { animation: gestureL 0.22s infinite alternate ease-in-out; transform-origin: 85px 128px; }
+  .talking #armR { animation: gestureR 0.19s infinite alternate ease-in-out; transform-origin: 155px 128px; }
+
+  .urgent #bodyGroup { animation: talkBounce 0.09s infinite alternate ease-in-out; }
+  .urgent #armL { animation: gestureL 0.11s infinite alternate ease-in-out; transform-origin: 85px 128px; }
+  .urgent #armR { animation: gestureR 0.11s infinite alternate ease-in-out; transform-origin: 155px 128px; }
+
+  @keyframes talkBounce { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+  @keyframes headBob { from { transform: rotate(-2.5deg) translateY(0); } to { transform: rotate(2.5deg) translateY(-2px); } }
+  @keyframes gestureL { from { transform: rotate(-8deg); } to { transform: rotate(-38deg) translateY(-4px); } }
+  @keyframes gestureR { from { transform: rotate(8deg); } to { transform: rotate(42deg) translateY(-6px); } }
+
+  #dialogueArea {
+    position: relative;
+    width: calc(100% - 28px);
+    min-height: 112px;
+    margin-top: -18px;
+    background: var(--panel);
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 16px 18px 20px;
+    box-shadow: 0 6px 0 var(--ink);
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #dialogueArea::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 18px;
+    height: 18px;
+    background: var(--panel);
+    border-left: 3px solid var(--ink);
+    border-top: 3px solid var(--ink);
+  }
+
+  #dialogueText {
+    font-size: clamp(19px, 5.2vw, 24px);
+    font-weight: 900;
+    line-height: 1.4;
+    text-align: center;
+    word-break: break-word;
+    min-height: 1.4em;
+  }
+
+  #timerTrack {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 8px;
+    height: 6px;
+    background: #e5e0d5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  #timerFill {
+    width: 100%;
+    height: 100%;
+    background: var(--ink);
+    transform-origin: left center;
+    transform: scaleX(1);
+    transition: background-color 0.1s;
+  }
+  #timerFill.low { background: var(--danger); }
+
+  #controls {
+    position: relative;
+    width: calc(100% - 20px);
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    z-index: 5;
+  }
+
+  #swapNotice {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 2px 10px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    white-space: nowrap;
+  }
+  #swapNotice.show { opacity: 1; transform: translateX(-50%) scale(1); }
+
+  .btn-slot {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    transition: order 0.12s;
+  }
+  .btn-slot.swapped { order: 2; }
+  .btn-slot:not(.swapped) { order: 1; }
+  .btn-slot::after { content: ""; position: absolute; inset: -8px -4px; z-index: 1; }
+
+  .choice-btn {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 96px;
+    appearance: none;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    padding: 20px 8px;
+    font-size: clamp(16px, 4.4vw, 20px);
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--ink);
+    transition: transform 0.06s, box-shadow 0.06s, opacity 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    will-change: transform;
+  }
+  .choice-btn.annoying-normal { animation: wiggleNormal 1.15s infinite ease-in-out; }
+  .choice-btn.annoying-country { animation: wiggleCountry 0.92s infinite ease-in-out; }
+
+  @keyframes wiggleNormal {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+    25%  { transform: translate(-1px, -1px) rotate(-1deg) scale(1.02); }
+    50%  { transform: translate(1px, 1px) rotate(0.9deg) scale(0.99); }
+    75%  { transform: translate(-1px, 1px) rotate(-0.7deg) scale(1.01); }
+    100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  }
+  @keyframes wiggleCountry {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+    20%  { transform: translate(1.5px, -1px) rotate(1.4deg) scale(1.04); }
+    50%  { transform: translate(-1.5px, 1px) rotate(-1.5deg) scale(0.98); }
+    80%  { transform: translate(1px, 1px) rotate(1deg) scale(1.02); }
+    100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  }
+
+  .choice-btn:active:not(:disabled) {
+    animation: none;
+    transform: translateY(4px) scale(0.98);
+    box-shadow: 0 1px 0 var(--ink);
+  }
+  .choice-btn:disabled { animation: none; opacity: 0.45; cursor: not-allowed; }
+
+  #btnNormal { background: #ffffff; color: var(--ink); }
+  #btnCountry { background: var(--accent); color: #ffffff; }
+
+  .primary-btn:disabled,
+  .share-btn:disabled,
+  .rank-submit-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 253, 248, 0.86);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 58px 18px 24px;
+    text-align: center;
+    z-index: 20;
+    overflow-y: auto;
+  }
+  #overOverlay {
+    justify-content: flex-start;
+    padding-top: 56px;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  .overlay.hidden { display: none; }
+
+  .title-main {
+    font-size: clamp(32px, 8.5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: 0.04em;
+  }
+  .title-sub {
+    font-size: 15px;
+    font-weight: 700;
+    color: #444;
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+
+  .primary-btn {
+    border: 3px solid var(--ink);
+    background: var(--ink);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 13px 32px;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #000;
+    cursor: pointer;
+    transition: transform 0.06s, box-shadow 0.06s;
+  }
+  .primary-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #000;
+  }
+
+  .result-box {
+    width: 100%;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    padding: 14px 14px;
+    margin: 6px 0 10px;
+    box-shadow: 0 4px 0 var(--ink);
+  }
+  .result-reason {
+    font-size: clamp(16px, 4.4vw, 20px);
+    font-weight: 900;
+    color: var(--danger);
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  .result-detail {
+    font-size: 14px;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .my-rank-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .my-rank-badge.hidden {
+    display: none;
+  }
+  .friend-reaction {
+    margin-top: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: #f4f1ea;
+    border: 2px solid var(--ink);
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  /* ランキングUI */
+  .rank-box {
+    width: 100%;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    padding: 12px 12px 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 0 var(--ink);
+    text-align: left;
+  }
+  .rank-title {
+    font-size: 14px;
+    font-weight: 900;
+    text-align: center;
+    margin: 0 0 8px;
+    letter-spacing: 0.03em;
+  }
+  .rank-form {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .rank-form.hidden { display: none; }
+  .rank-input {
+    flex: 1;
+    min-width: 0;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #fffdf8;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .rank-submit-btn {
+    border: 2px solid var(--ink);
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rank-status {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: center;
+    min-height: 1.2em;
+    margin-bottom: 6px;
+  }
+  .rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 170px;
+    overflow-y: auto;
+  }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 8px;
+    font-size: 13px;
+    font-weight: 800;
+    border-bottom: 1px dashed rgba(26, 26, 26, 0.16);
+  }
+  .rank-item:last-child { border-bottom: none; }
+  .rank-num {
+    display: inline-block;
+    width: 24px;
+    color: #666;
+    font-weight: 900;
+  }
+  .rank-item.top1 .rank-num { color: #d4a017; }
+  .rank-item.top2 .rank-num { color: #6c757d; }
+  .rank-item.top3 .rank-num { color: #b86f42; }
+  .rank-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-right: 8px;
+  }
+  .rank-score {
+    font-weight: 900;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .rank-empty {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #666;
+    padding: 8px 0;
+  }
+
+  .over-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .share-btn {
+    border: 2px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 12px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sound-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #666;
+    font-weight: 700;
+  }
+  .sound-note:empty { display: none; }
+  .voice-credit {
+    margin-top: 10px;
+    font-size: 11px;
+    color: rgba(26, 26, 26, 0.45);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .over-footer {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .follow-link {
+    font-size: 12px;
+    font-weight: 800;
+    color: rgba(26, 26, 26, 0.72);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(26, 26, 26, 0.28);
+    padding-bottom: 1px;
+    transition: opacity 0.15s, color 0.15s;
+  }
+  .follow-link:hover,
+  .follow-link:active {
+    color: var(--ink);
+    opacity: 1;
+  }
+  .over-credit {
+    font-size: 10px;
+    color: rgba(26, 26, 26, 0.42);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .lang-note {
+    margin-top: 8px;
+    min-height: 1.4em;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 800;
+  }
+</style>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ff7aec77b71e4be686529d1c0d78c885"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="logo-wrap">
-        <h1>guni-games</h1>
-        <span class="logo-tag">10SEC</span>
+<div id="flash"></div>
+<div id="app" data-lang="ja">
+  <header>
+    <div class="badge" id="scoreDisplay">連続 0</div>
+    <div class="header-right">
+      <button type="button" id="bgmToggleBtn" class="bgm-btn" aria-pressed="false">BGM ON</button>
+      <div class="lang-group" id="langGroup" aria-label="言語選択">
+        <button type="button" class="lang-btn active" data-lang="ja">日本語</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="id">ID</button>
       </div>
-      <p>1プレイ10秒のブラウザゲーム</p>
-    </header>
-    <main class="games">
-      <article class="card card-1">
-        <div>
-          <span class="badge">射撃</span>
-          <h2>5mm上</h2>
-          <p>5mm上を狙うゲーム</p>
-        </div>
-        <a class="play-btn" href="https://gstrikest.github.io/5mm-above/">あそぶ</a>
-      </article>
-      <article class="card card-2">
-        <div>
-          <span class="badge">音声・音程</span>
-          <h2>usotsukanaide</h2>
-          <p>正しい「私に嘘はつかないで」を当てるゲーム</p>
-        </div>
-        <a class="play-btn" href="https://gstrikest.github.io/usotsukanaide/">あそぶ</a>
-      </article>
-      <article class="card card-3">
-        <div>
-          <span class="badge">360度破壊</span>
-          <h2>NAMI</h2>
-          <p>とある航海士の部屋を壊すゲーム</p>
-        </div>
-        <a class="play-btn" href="https://gstrikest.github.io/Nami/">あそぶ</a>
-      </article>
-      <article class="card card-4">
-        <div>
-          <span class="badge">駆け引き</span>
-          <h2>SAVE THE FOOD</h2>
-          <p>空腹の囚人を煽ってギリギリでひっくり返すゲーム</p>
-        </div>
-        <a class="play-btn" href="https://gstrikest.github.io/savefood/">あそぶ</a>
-      </article>
-      <article class="card card-5">
-        <div>
-          <span class="badge">タイミング</span>
-          <h2>42</h2>
-          <p>紙を42回折って月に届くゲーム</p>
-        </div>
-        <a class="play-btn" href="https://gstrikest.github.io/42/">あそぶ</a>
-      </article>
-      <article class="card card-6">
-        <div>
-          <span class="badge">反射・ツッコミ</span>
-          <h2>TUKKOMI</h2>
-          <p>友のボケに素早くツッコむ。多言語対応</p>
-        </div>
-        <a class="play-btn" href="https://gstrikest.github.io/tukkomi/">あそぶ</a>
-      </article>
-    </main>
-    <footer><a href="https://x.com/piyostrike" target="_blank" rel="noopener">@piyostrike</a></footer>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="speakerWrap">
+      <svg id="speakerSvg" viewBox="0 0 240 220" aria-hidden="true">
+        <g id="bodyGroup" fill="#1a1a1a">
+          <g id="armL">
+            <path d="M88,125 C62,138 42,162 28,176 C22,182 32,193 40,186 C56,170 72,154 92,146 Z"/>
+          </g>
+          <g id="armR">
+            <path d="M152,125 C178,136 198,158 212,172 C218,178 208,190 200,183 C184,168 168,154 148,146 Z"/>
+          </g>
+          <path d="M72,220 L80,145 C82,126 96,116 120,116 C144,116 158,126 160,145 L168,220 Z"/>
+          <rect x="108" y="96" width="24" height="24" rx="8"/>
+          <g id="head" style="transform-origin: 120px 80px;">
+            <ellipse cx="120" cy="64" rx="34" ry="40"/>
+            <text x="120" y="75" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="900" font-family="Hiragino Sans, Yu Gothic, Meiryo, sans-serif">友</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <section id="dialogueArea">
+      <div id="dialogueText"></div>
+      <div id="timerTrack">
+        <div id="timerFill"></div>
+      </div>
+    </section>
+
+    <div id="controls">
+      <div id="swapNotice">⇄ 入れ替わり</div>
+      <div class="btn-slot" id="slotNormal">
+        <button id="btnNormal" class="choice-btn annoying-normal" disabled>当たり前やん！</button>
+      </div>
+      <div class="btn-slot swapped" id="slotCountry">
+        <button id="btnCountry" class="choice-btn annoying-country" disabled>アゼルバイジャン！</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="startOverlay" class="overlay">
+    <h1 class="title-main">TUKKOMI</h1>
+    <p class="title-sub" id="titleSub">「友」の会話に正しくツッコめ！</p>
+    <button id="startBtn" class="primary-btn">スタート</button>
+    <div class="sound-note" id="soundNote"></div>
+    <div class="voice-credit" id="voiceCredit">Voice: 音読さん</div>
+    <div class="lang-note" id="langNote"></div>
   </div>
+
+  <div id="overOverlay" class="overlay hidden">
+    <div class="result-box">
+      <p class="result-reason" id="overReason">そこはアゼルバイジャンやろ！</p>
+      <p class="result-detail" id="overDetail"></p>
+      <div class="my-rank-badge hidden" id="myRankBadge"></div>
+      <div class="friend-reaction" id="friendReaction"></div>
+    </div>
+
+    <div class="rank-box">
+      <div class="rank-title" id="rankTitle">日本語 TOP 10</div>
+      <form class="rank-form" id="rankForm">
+        <input type="text" id="rankNickname" class="rank-input" maxlength="12" placeholder="ニックネーム（12文字まで）">
+        <button type="submit" id="rankSubmitBtn" class="rank-submit-btn">登録</button>
+      </form>
+      <div class="rank-status" id="rankStatus"></div>
+      <ul class="rank-list" id="rankList"></ul>
+    </div>
+
+    <div class="over-actions">
+      <button id="retryBtn" class="primary-btn">もう一回</button>
+      <button id="shareBtn" class="share-btn">Xで結果をポスト</button>
+    </div>
+
+    <div class="over-footer">
+      <a id="followLink" class="follow-link" href="https://x.com/piyostrike" target="_blank" rel="noopener noreferrer">フォローしてね！ → @piyostrike</a>
+      <div class="over-credit" id="overCredit">Voice: 音読さん</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const RANKING_API_BASE = "https://tukkomi-api.piyostrike-games.workers.dev";
+  const NICKNAME_STORAGE_KEY = "tukkomi_nickname";
+
+  const LOCALES = {
+    ja: {
+      htmlLang: "ja",
+      normalLabel: "当たり前やん！",
+      specialLabel: "アゼルバイジャン！",
+      audioNormal: "jp1.mp3",
+      audioSpecial: "jp2.mp3",
+      soundNote: "",
+      voiceCredit: "Voice: 音読さん",
+      followLabel: "フォローしてね！ → @piyostrike",
+      titleSub: "「友」の会話に正しくツッコめ！",
+      startBtn: "スタート",
+      retryBtn: "もう一回",
+      shareBtn: "Xで結果をポスト",
+      scorePrefix: "連続 ",
+      swapText: "⇄ 入れ替わり",
+      rankTitle: "日本語 TOP 10",
+      rankPlaceholder: "ニックネーム（12文字まで）",
+      rankSubmit: "登録",
+      rankLoading: "ランキング読み込み中...",
+      rankEmpty: "まだ記録がありません。最初の1位になろう！",
+      rankSaved: "ランキングに登録しました！",
+      rankNeedName: "ニックネームを入れてね",
+      rankError: "通信エラー。少し待って試してね",
+      myRankLabel: (r, t) => `あなたの順位：${r}位 / ${t}人中`,
+      shareRankLine: (r, t) => `ランキング：${r}位（${t}人中）\n`,
+      overNormal: "そこは当たり前やん！やろ",
+      overFact: "そこはアゼルバイジャンやろ！",
+      overAbsurd: "少なくとも当たり前ではないからアゼルバイジャンと言うしかないやろ！",
+      timeoutTitle: "時間切れ！",
+      timeoutDetail: (q) => `「${q}」に間に合わんかった…`,
+      wrongNormalDetail: (q) => `「${q}」に急にアゼルバイジャンをぶち込んでしまった。`,
+      wrongSpecialDetail: (q) => `「${q}」に「当たり前やん！」と答えてしまった。`,
+      recordLine: (s) => `記録：<b>${s}問連続</b>`,
+      shareHead: (s) => `${s}回連続TUKKOMI成功！`,
+      friendReactions: [
+        "友は怒って帰ってしまった…",
+        "友はまだ不満そうだ",
+        "友はニッコリしている",
+        "友はかなり満足している",
+        "友が嬉しすぎて暴れている！",
+        "最終回みたいな舌戦だった！",
+        "友は負けを認めた"
+      ],
+      questions: [
+        { text: "水に濡れたら、そら濡れるわな", type: "normal" },
+        { text: "朝になったら太陽が昇ってくる", type: "normal" },
+        { text: "冬はだいたい夏より寒い", type: "normal" },
+        { text: "お腹すいたらご飯食べたくなる", type: "normal" },
+        { text: "氷は放っておいたら水になる", type: "normal" },
+        { text: "火に近づきすぎたら普通に熱い", type: "normal" },
+        { text: "雨の日に傘ささんかったら濡れる", type: "normal" },
+        { text: "夜はだいたい昼より暗い", type: "normal" },
+        { text: "息止め続けたら普通に苦しい", type: "normal" },
+        { text: "重力あるから物落としたら下に落ちる", type: "normal" },
+        { text: "目閉じたら前見えへんくなる", type: "normal" },
+        { text: "風めっちゃ吹いたら洗濯物飛ぶ", type: "normal" },
+        { text: "靴下は左右セットで履く", type: "normal" },
+        { text: "スマホの充電、0%で電源落ちる", type: "normal" },
+        { text: "昨日寝てないから今日眠い", type: "normal" },
+        { text: "財布にお金入ってなかったら買われへん", type: "normal" },
+        { text: "赤信号のときは止まったほうがいい", type: "normal" },
+        { text: "コンビニのレジ袋、今は有料やで", type: "normal" },
+        { text: "歯磨かずに寝たら朝口くさい", type: "normal" },
+        { text: "熱いスープ勢いよく飲んだら舌ヤケドする", type: "normal" },
+        { text: "エレベーターは閉ボタン押したら閉まる", type: "normal" },
+        { text: "お風呂入ったあとは体が濡れてる", type: "normal" },
+        { text: "カレンダー、12月の次は1月やからな", type: "normal" },
+        { text: "日曜日が終わったら次は月曜日や", type: "normal" },
+        { text: "充電ケーブル差さんかったら充電増えへん", type: "normal" },
+        { text: "カレー食べたあとのスプーン、黄色い", type: "normal" },
+        { text: "1＋1は、だいたい2になる", type: "normal" },
+        { text: "人間、ずっと走ってたら疲れる", type: "normal" },
+        { text: "首都がバクーの国あるやろ", type: "country", kind: "fact" },
+        { text: "カスピ海の西側に何かあるよな", type: "country", kind: "fact" },
+        { text: "ジョージアの南東にあるのも常識", type: "country", kind: "fact" },
+        { text: "国旗に三日月と星があるわ", type: "country", kind: "fact" },
+        { text: "通貨がマナトなのも、まあそうなるわな", type: "country", kind: "fact" },
+        { text: "コーカサス地方の定番といえばこれや", type: "country", kind: "fact" },
+        { text: "燃え続けてる不思議な山があるんや", type: "country", kind: "fact" },
+        { text: "炎の形をした高層ビルが建っとる", type: "country", kind: "fact" },
+        { text: "泥の火山がボコボコ湧いとる", type: "country", kind: "fact" },
+        { text: "米と羊を生地で包んで焼くで", type: "country", kind: "fact" },
+        { text: "小っちゃい餃子みたいなスープが定番や", type: "country", kind: "fact" },
+        { text: "壺でじっくり煮込む羊のシチューが有名や", type: "country", kind: "fact" },
+        { text: "昨日カバンに入れといたやつ、あれや", type: "country", kind: "absurd" },
+        { text: "今日のお弁当の隅っこに入ってたやつ", type: "country", kind: "absurd" },
+        { text: "冷蔵庫開けて最初に目が合うやつ", type: "country", kind: "absurd" },
+        { text: "靴の隙間から出てきた小石みたいなやつ", type: "country", kind: "absurd" },
+        { text: "おかんがタッパーに入れて冷凍してたやつ", type: "country", kind: "absurd" },
+        { text: "ランドセルの底で化石になってたプリント", type: "country", kind: "absurd" },
+        { text: "洗濯機から一緒に出てきた見覚えのないやつ", type: "country", kind: "absurd" },
+        { text: "さっき道端で3回すれ違ったあいつ", type: "country", kind: "absurd" },
+        { text: "夏休みの最後に残ってた自由研究の題名", type: "country", kind: "absurd" },
+        { text: "この流れで出てくるのはもう決まっとる", type: "country", kind: "absurd" },
+        { text: "しんどい時に聴く定番の一曲", type: "country", kind: "absurd" },
+        { text: "さっきから頭の中で鳴り響いてる地名", type: "country", kind: "absurd" },
+        { text: "次のテストに絶対出るやつ", type: "country", kind: "absurd" },
+        { text: "人間が生きていく上で欠かせない国名", type: "country", kind: "absurd" }
+      ]
+    },
+    zh: {
+      htmlLang: "zh-CN",
+      normalLabel: "废话！",
+      specialLabel: "肥皂！",
+      audioNormal: "zh1.mp3",
+      audioSpecial: "zh2.mp3",
+      soundNote: "",
+      voiceCredit: "Voice: 音読さん",
+      followLabel: "关注我吧！ → @piyostrike",
+      titleSub: "正确吐槽「友」的话吧！",
+      startBtn: "开始",
+      retryBtn: "再来一次",
+      shareBtn: "分享到 X",
+      scorePrefix: "连击 ",
+      swapText: "⇄ 换位",
+      rankTitle: "中文 TOP 10",
+      rankPlaceholder: "昵称（最多12字）",
+      rankSubmit: "提交",
+      rankLoading: "加载排行榜中...",
+      rankEmpty: "暂无记录，来争第一吧！",
+      rankSaved: "已成功登上排行榜！",
+      rankNeedName: "请输入昵称",
+      rankError: "网络错误，请稍后再试",
+      myRankLabel: (r, t) => `你的排名：第 ${r} 名 / 共 ${t} 人`,
+      shareRankLine: (r, t) => `排名：第 ${r} 名（共 ${t} 人）\n`,
+      overNormal: "这明明是废话吧！",
+      overFact: "那里明明是肥皂吧！",
+      overAbsurd: "至少这绝对不是废话，那只能选肥皂了吧！",
+      timeoutTitle: "超时！",
+      timeoutDetail: (q) => `没能在规定时间内吐槽「${q}」…`,
+      wrongNormalDetail: (q) => `对着「${q}」突然甩了一句肥皂。`,
+      wrongSpecialDetail: (q) => `对着「${q}」居然回答了废话！`,
+      recordLine: (s) => `记录：<b>连续 ${s} 题</b>`,
+      shareHead: (s) => `连续 ${s} 次 TUKKOMI 成功！`,
+      friendReactions: [
+        "友气得直接回家了…",
+        "友看起来还是不太满意",
+        "友露出了满意的微笑",
+        "友看起来非常满意",
+        "友开心到直接暴走了！",
+        "简直像最终回一样的嘴炮对决！",
+        "友终于认输了"
+      ],
+      questions: [
+        { text: "被水淋湿了肯定会湿啊", type: "normal" },
+        { text: "到了早上太阳就会升起来", type: "normal" },
+        { text: "冬天一般都比夏天冷", type: "normal" },
+        { text: "肚子饿了就会想吃饭", type: "normal" },
+        { text: "冰放着不管就会变成水", type: "normal" },
+        { text: "离火太近当然会觉得烫", type: "normal" },
+        { text: "下雨天不打伞肯定会淋湿", type: "normal" },
+        { text: "晚上一般都比白天黑", type: "normal" },
+        { text: "一直憋气当然会难受", type: "normal" },
+        { text: "闭上眼睛就看不见前面了", type: "normal" },
+        { text: "手机没电了就会自动关机", type: "normal" },
+        { text: "没带钱的话就买不了东西", type: "normal" },
+        { text: "红灯的时候最好停下来", type: "normal" },
+        { text: "不刷牙就睡早上嘴会臭", type: "normal" },
+        { text: "喝太烫的汤猛一口会烫舌头", type: "normal" },
+        { text: "洗完澡出来身上肯定是湿的", type: "normal" },
+        { text: "十二月后面紧跟着一月", type: "normal" },
+        { text: "星期天过完就是星期一", type: "normal" },
+        { text: "不插充电线电量不会自己涨", type: "normal" },
+        { text: "一加一通常等于二", type: "normal" },
+        { text: "人一直跑下去肯定会累", type: "normal" },
+        { text: "夏天冰淇淋放久了肯定会化", type: "normal" },
+        { text: "洗澡搓泡泡用的就是这个", type: "country", kind: "fact" },
+        { text: "洗手打滑掉进水池里的东西", type: "country", kind: "fact" },
+        { text: "以前最常见的块状清洁用品", type: "country", kind: "fact" },
+        { text: "掉在地上最容易让人慌的那个", type: "country", kind: "fact" },
+        { text: "香喷喷的滑溜溜清洁方块", type: "country", kind: "fact" },
+        { text: "越搓泡泡越多的那个", type: "country", kind: "fact" },
+        { text: "用久了会越变越小的那个", type: "country", kind: "fact" },
+        { text: "出差住酒店常送的小块", type: "country", kind: "fact" },
+        { text: "昨天从口袋里摸出来的那个", type: "country", kind: "absurd" },
+        { text: "考试拿不定主意先填这个", type: "country", kind: "absurd" },
+        { text: "冰箱最深处结冰的谜之物体", type: "country", kind: "absurd" },
+        { text: "刚才路过时突然想起来的地名", type: "country", kind: "absurd" },
+        { text: "书包最底层压扁了的那个", type: "country", kind: "absurd" },
+        { text: "洗衣机里混出来没见过的东西", type: "country", kind: "absurd" },
+        { text: "累的时候想起来就会振作的歌名", type: "country", kind: "absurd" },
+        { text: "人类生存绝对离不开的日用品", type: "country", kind: "absurd" },
+        { text: "昨晚在梦里一直追着我的那个", type: "country", kind: "absurd" },
+        { text: "这个气氛下就该喊出来的词", type: "country", kind: "absurd" }
+      ]
+    },
+    en: {
+      htmlLang: "en",
+      normalLabel: "No way!",
+      specialLabel: "Norway!",
+      audioNormal: "en1.mp3",
+      audioSpecial: "en2.mp3",
+      soundNote: "",
+      voiceCredit: "Voice: Ondoku3.com",
+      followLabel: "Follow me! → @piyostrike",
+      titleSub: "Call out 友's lines right!",
+      startBtn: "START",
+      retryBtn: "AGAIN",
+      shareBtn: "Post to X",
+      scorePrefix: "Streak ",
+      swapText: "⇄ SWAPPED",
+      rankTitle: "ENGLISH TOP 10",
+      rankPlaceholder: "Nickname (max 12)",
+      rankSubmit: "Submit",
+      rankLoading: "Loading ranking...",
+      rankEmpty: "No records yet. Be #1!",
+      rankSaved: "Score submitted!",
+      rankNeedName: "Enter a nickname",
+      rankError: "Network error. Try again.",
+      myRankLabel: (r, t) => `Your rank: #${r} / ${t}`,
+      shareRankLine: (r, t) => `Rank: #${r} / ${t}\n`,
+      overNormal: "That's a straight-up No way!",
+      overFact: "That's clearly Norway!",
+      overAbsurd: "At least it's definitely not \"No way!\", so Norway is the only choice!",
+      timeoutTitle: "TIME UP!",
+      timeoutDetail: (q) => `Too slow on "${q}"…`,
+      wrongNormalDetail: (q) => `You randomly yelled "Norway!" at "${q}".`,
+      wrongSpecialDetail: (q) => `You hit "No way!" on "${q}".`,
+      recordLine: (s) => `Best run: <b>${s} in a row</b>`,
+      shareHead: (s) => `${s} TUKKOMIs in a row!`,
+      friendReactions: [
+        "友 stormed off angry…",
+        "友 still looks unsatisfied.",
+        "友 is smiling.",
+        "友 is pretty satisfied!",
+        "友 is going wild with joy!",
+        "That banter felt like a series finale!",
+        "友 admitted defeat."
+      ],
+      questions: [
+        { text: "Wi-Fi died at 1 HP", type: "normal" },
+        { text: "Toast fell butter-side down", type: "normal" },
+        { text: "Alarm rang on Sunday", type: "normal" },
+        { text: "Bus left five steps early", type: "normal" },
+        { text: "Rain started after laundry", type: "normal" },
+        { text: "Printer jammed, last page", type: "normal" },
+        { text: "Both socks vanished again", type: "normal" },
+        { text: "Account locked. Wrong password", type: "normal" },
+        { text: "Phone hit 1% mid-call", type: "normal" },
+        { text: "Dropped keys down the drain", type: "normal" },
+        { text: "Coffee spilled on white shirt", type: "normal" },
+        { text: "Stubbed toe, same corner", type: "normal" },
+        { text: "Forgot to save the file", type: "normal" },
+        { text: "Stuck behind a slow walker", type: "normal" },
+        { text: "Alarm didn't even go off", type: "normal" },
+        { text: "Step on a wet spot, socks on", type: "normal" },
+        { text: "Capital city: Oslo", type: "country", kind: "fact" },
+        { text: "Famous for huge fjords", type: "country", kind: "fact" },
+        { text: "Right next to Sweden", type: "country", kind: "fact" },
+        { text: "Red, white, blue cross flag", type: "country", kind: "fact" },
+        { text: "Home of the Vikings", type: "country", kind: "fact" },
+        { text: "Famous for Northern Lights", type: "country", kind: "fact" },
+        { text: "Brown cheese on waffles", type: "country", kind: "fact" },
+        { text: "Famous for fresh salmon", type: "country", kind: "fact" },
+        { text: "Lamb and cabbage stew", type: "country", kind: "fact" },
+        { text: "Soft flatbread called lefse", type: "country", kind: "fact" },
+        { text: "Thing inside my left shoe", type: "country", kind: "absurd" },
+        { text: "Mystery pebble in my bag", type: "country", kind: "absurd" },
+        { text: "Frozen thing in my fridge", type: "country", kind: "absurd" },
+        { text: "Song I play when wiped out", type: "country", kind: "absurd" },
+        { text: "Best guess on the test", type: "country", kind: "absurd" },
+        { text: "Word stuck in my head", type: "country", kind: "absurd" },
+        { text: "Bottom of the laundry bin", type: "country", kind: "absurd" },
+        { text: "That weird noise outside", type: "country", kind: "absurd" }
+      ]
+    },
+    ko: {
+      htmlLang: "ko",
+      normalLabel: "당연하지!",
+      specialLabel: "당근이지!",
+      audioNormal: "ko1.mp3",
+      audioSpecial: "ko2.mp3",
+      soundNote: "",
+      voiceCredit: "Voice: Ondoku3.com",
+      followLabel: "팔로우해줘! → @piyostrike",
+      titleSub: "「友」의 말에 제대로 태클 걸어!",
+      startBtn: "시작",
+      retryBtn: "다시 하기",
+      shareBtn: "X에 결과 올리기",
+      scorePrefix: "연속 ",
+      swapText: "⇄ 자리 바뀜",
+      rankTitle: "한국어 TOP 10",
+      rankPlaceholder: "닉네임 (최대 12자)",
+      rankSubmit: "등록",
+      rankLoading: "랭킹 불러오는 중...",
+      rankEmpty: "아직 기록이 없어요. 첫 1등 도전!",
+      rankSaved: "랭킹에 등록되었어요!",
+      rankNeedName: "닉네임을 입력해 주세요",
+      rankError: "통신 오류. 잠시 후 다시 시도해 주세요",
+      myRankLabel: (r, t) => `내 순위: ${r}위 / ${t}명 중`,
+      shareRankLine: (r, t) => `랭킹: ${r}위 (${t}명 중)\n`,
+      overNormal: "거긴 당연하지!잖아!",
+      overFact: "거긴 당근이지!잖아!",
+      overAbsurd: "적어도 당연한 건 아니니까 당근이지라고 할 수밖에 없잖아!",
+      timeoutTitle: "시간 초과!",
+      timeoutDetail: (q) => `「${q}」에 타이밍을 놓쳤어…`,
+      wrongNormalDetail: (q) => `「${q}」에 갑자기 당근이지를 날려버렸어.`,
+      wrongSpecialDetail: (q) => `「${q}」에 「당연하지!」라고 해버렸어.`,
+      recordLine: (s) => `기록: <b>${s}연속</b>`,
+      shareHead: (s) => `${s}회 연속 TUKKOMI 성공!`,
+      friendReactions: [
+        "友가 화나서 집에 가버렸다…",
+        "友는 아직 불만스러워 보인다",
+        "友가 방긋 웃고 있다",
+        "友는 꽤 만족하고 있다",
+        "友가 너무 기뻐서 날뛰고 있다!",
+        "최종화 같은 말싸움이었다!",
+        "友가 패배를 인정했다"
+      ],
+      questions: [
+        { text: "물에 젖으면 당연히 젖지", type: "normal" },
+        { text: "아침이 되면 해가 뜨지", type: "normal" },
+        { text: "겨울은 보통 여름보다 춥지", type: "normal" },
+        { text: "배고프면 밥 먹고 싶지", type: "normal" },
+        { text: "얼음 놔두면 물이 되지", type: "normal" },
+        { text: "배터리 0%면 꺼지지", type: "normal" },
+        { text: "지갑에 돈 없으면 못 사지", type: "normal" },
+        { text: "빨간불엔 멈추는 게 맞지", type: "normal" },
+        { text: "양치 안 하고 자면 입 냄새 나지", type: "normal" },
+        { text: "1 더하기 1은 보통 2지", type: "normal" },
+        { text: "눈 감으면 앞이 안 보이지", type: "normal" },
+        { text: "바람 세게 불면 빨래 날아가지", type: "normal" },
+        { text: "양말은 짝 맞춰 신지", type: "normal" },
+        { text: "어제 못 잤으면 오늘 졸리지", type: "normal" },
+        { text: "불에 너무 가까우면 뜨겁지", type: "normal" },
+        { text: "비 오는데 우산 안 쓰면 젖지", type: "normal" },
+        { text: "밤은 보통 낮보다 어둡지", type: "normal" },
+        { text: "숨 계속 참으면 답답하지", type: "normal" },
+        { text: "중력 있어서 떨어뜨리면 아래로 떨어지지", type: "normal" },
+        { text: "뜨거운 국 급하게 마시면 혀 데이지", type: "normal" },
+        { text: "엘리베이터 닫힘 버튼 누르면 빨리 닫히지", type: "normal" },
+        { text: "목욕하고 나오면 몸이 젖어 있지", type: "normal" },
+        { text: "12월 다음은 1월이지", type: "normal" },
+        { text: "일요일 끝나면 월요일이지", type: "normal" },
+        { text: "충전기 안 꽂으면 충전 안 되지", type: "normal" },
+        { text: "카레 먹은 숟가락은 노래지지", type: "normal" },
+        { text: "계속 뛰면 당연히 힘들지", type: "normal" },
+        { text: "여름에 아이스크림 놔두면 녹지", type: "normal" },
+        { text: "토끼가 제일 좋아하는 주황색 채소", type: "country", kind: "fact" },
+        { text: "카레에 빠지면 서운한 뿌리채소", type: "country", kind: "fact" },
+        { text: "눈사람 코로 자주 쓰는 그거", type: "country", kind: "fact" },
+        { text: "시력에 좋다고 흔히 듣는 그거", type: "country", kind: "fact" },
+        { text: "깎아 먹기 귀찮은 주황색 뿌리", type: "country", kind: "fact" },
+        { text: "생일 케이크로 가끔 나오는 그 채소", type: "country", kind: "fact" },
+        { text: "착즙 주스로 마시면 건강한 그거", type: "country", kind: "fact" },
+        { text: "볶음밥에 잘게 썰려 들어가는 그거", type: "country", kind: "fact" },
+        { text: "토끼가 제일 먼저 집어 먹는 그거", type: "country", kind: "fact" },
+        { text: "샐러드에 색감용으로 꼭 들어가는 채소", type: "country", kind: "fact" },
+        { text: "김밥에 길쭉하게 들어가는 주황색", type: "country", kind: "fact" },
+        { text: "영어로는 캐럿이라고 부르는 채소", type: "country", kind: "fact" },
+        { text: "어제 가방 바닥에서 굴러나온 그거", type: "country", kind: "absurd" },
+        { text: "시험 답안 다 찍을 때 믿는 그거", type: "country", kind: "absurd" },
+        { text: "냉장고 구석에서 얼어버린 정체불명", type: "country", kind: "absurd" },
+        { text: "힘들 때 듣는 단골 노래 제목", type: "country", kind: "absurd" },
+        { text: "방금 머리속에서 울린 그 단어", type: "country", kind: "absurd" },
+        { text: "세탁기에서 같이 나온 낯선 그거", type: "country", kind: "absurd" },
+        { text: "오늘 도시락 구석에 들어 있던 그거", type: "country", kind: "absurd" },
+        { text: "신발 틈에서 나온 작은 돌 같은 그거", type: "country", kind: "absurd" },
+        { text: "엄마가 통에 담아 얼려 둔 그거", type: "country", kind: "absurd" },
+        { text: "어제 길에서 세 번 마주친 녀석", type: "country", kind: "absurd" },
+        { text: "방학 숙제 마지막까지 남은 제목", type: "country", kind: "absurd" },
+        { text: "이 흐름이면 당연히 나와야 하는 단어", type: "country", kind: "absurd" },
+        { text: "생일 선물은 일단 이거면 OK", type: "country", kind: "absurd" },
+        { text: "인간이 살아가면서 꼭 필요한 이름", type: "country", kind: "absurd" }
+      ]
+    },
+    es: {
+      htmlLang: "es",
+      normalLabel: "¡Obvio!",
+      specialLabel: "¡Ovni!",
+      audioNormal: "es1.mp3",
+      audioSpecial: "es2.mp3",
+      soundNote: "",
+      voiceCredit: "Voice: Ondoku3.com",
+      followLabel: "¡Sígueme! → @piyostrike",
+      titleSub: "¡Responde bien a lo que dice 友!",
+      startBtn: "EMPEZAR",
+      retryBtn: "OTRA VEZ",
+      shareBtn: "Publicar en X",
+      scorePrefix: "Racha ",
+      swapText: "⇄ CAMBIO",
+      rankTitle: "ESPAÑOL TOP 10",
+      rankPlaceholder: "Apodo (máx. 12)",
+      rankSubmit: "Enviar",
+      rankLoading: "Cargando ranking...",
+      rankEmpty: "Sin récords aún. ¡Sé el #1!",
+      rankSaved: "¡Puntuación enviada!",
+      rankNeedName: "Escribe un apodo",
+      rankError: "Error de red. Inténtalo luego.",
+      myRankLabel: (r, t) => `Tu puesto: #${r} / ${t}`,
+      shareRankLine: (r, t) => `Puesto: #${r} / ${t}\n`,
+      overNormal: "¡Eso es un ¡Obvio! de manual!",
+      overFact: "¡Ahí tocaba ¡Ovni! clarísimo!",
+      overAbsurd: "Al menos obvio no es, ¡así que solo queda decir ¡Ovni!!",
+      timeoutTitle: "¡TIEMPO!",
+      timeoutDetail: (q) => `Muy lento con «${q}»…`,
+      wrongNormalDetail: (q) => `Soltaste «¡Ovni!» de la nada ante «${q}».`,
+      wrongSpecialDetail: (q) => `Le diste a «¡Obvio!» en «${q}».`,
+      recordLine: (s) => `Récord: <b>${s} seguidas</b>`,
+      shareHead: (s) => `¡${s} TUKKOMIs seguidos!`,
+      friendReactions: [
+        "友 se fue enfadado a casa…",
+        "友 todavía parece insatisfecho.",
+        "友 está sonriendo.",
+        "友 está bastante satisfecho.",
+        "¡友 está desatado de la alegría!",
+        "¡Fue un duelo verbal digno del final!",
+        "友 admitió la derrota."
+      ],
+      questions: [
+        { text: "Si llueve sin paraguas, te mojas", type: "normal" },
+        { text: "Con 0% de batería se apaga", type: "normal" },
+        { text: "En invierno hace más frío", type: "normal" },
+        { text: "Si no comes, da hambre", type: "normal" },
+        { text: "El hielo derretido es agua", type: "normal" },
+        { text: "Uno más uno suelen ser dos", type: "normal" },
+        { text: "En rojo conviene parar", type: "normal" },
+        { text: "Sin dinero no se compra", type: "normal" },
+        { text: "Si te mojas, pues te mojas", type: "normal" },
+        { text: "Por la mañana sale el sol", type: "normal" },
+        { text: "Si tienes sueño, bostezas", type: "normal" },
+        { text: "Si cierras los ojos, no ves", type: "normal" },
+        { text: "Si hace mucho viento, vuela la ropa", type: "normal" },
+        { text: "Los calcetines van de dos en dos", type: "normal" },
+        { text: "Si no dormiste ayer, hoy hay sueño", type: "normal" },
+        { text: "Si te acercas al fuego, quema", type: "normal" },
+        { text: "De noche está más oscuro", type: "normal" },
+        { text: "Si aguantas la respiración, cuesta", type: "normal" },
+        { text: "Por la gravedad, las cosas caen", type: "normal" },
+        { text: "La sopa muy caliente quema la lengua", type: "normal" },
+        { text: "Al salir de la ducha estás mojado", type: "normal" },
+        { text: "Después de diciembre viene enero", type: "normal" },
+        { text: "Después del domingo viene el lunes", type: "normal" },
+        { text: "Sin cable no sube la batería", type: "normal" },
+        { text: "Si corres sin parar, te cansas", type: "normal" },
+        { text: "El helado al sol se derrite", type: "normal" },
+        { text: "Sin lavarte los dientes huele mal", type: "normal" },
+        { text: "La cuchara del curry queda amarilla", type: "normal" },
+        { text: "Plato volador de toda la vida", type: "country", kind: "fact" },
+        { text: "Luz rara en el cielo nocturno", type: "country", kind: "fact" },
+        { text: "Objeto volador no identificado", type: "country", kind: "fact" },
+        { text: "Clásico de Expediente X", type: "country", kind: "fact" },
+        { text: "Viene de otra galaxia, dicen", type: "country", kind: "fact" },
+        { text: "Abduce vacas en las pelis", type: "country", kind: "fact" },
+        { text: "Hace círculos raros en los campos", type: "country", kind: "fact" },
+        { text: "Sale en todas las fotos borrosas", type: "country", kind: "fact" },
+        { text: "Flota en silencio sobre la montaña", type: "country", kind: "fact" },
+        { text: "Suena siempre en historias de aliens", type: "country", kind: "fact" },
+        { text: "Aparece de golpe en la carretera", type: "country", kind: "fact" },
+        { text: "Deja luces verdes en las nubes", type: "country", kind: "fact" },
+        { text: "Lo que rodaba al fondo de mi mochila", type: "country", kind: "absurd" },
+        { text: "Piedra misteriosa de mi zapatilla", type: "country", kind: "absurd" },
+        { text: "Bloque congelado del fondo de la nevera", type: "country", kind: "absurd" },
+        { text: "Un regalo de cumple para salir del paso", type: "country", kind: "absurd" },
+        { text: "La palabra que retumba en tu cabeza", type: "country", kind: "absurd" },
+        { text: "Lo que salió pegado en la lavadora", type: "country", kind: "absurd" },
+        { text: "Lo que venía en la esquina del táper", type: "country", kind: "absurd" },
+        { text: "Lo que mamá congeló en un envase", type: "country", kind: "absurd" },
+        { text: "Ese tipo con el que me crucé tres veces", type: "country", kind: "absurd" },
+        { text: "El tema del trabajo de verano", type: "country", kind: "absurd" },
+        { text: "En este momento solo cabe una palabra", type: "country", kind: "absurd" },
+        { text: "Lo que seguro cae en el próximo examen", type: "country", kind: "absurd" },
+        { text: "Algo imprescindible para seguir vivo", type: "country", kind: "absurd" }
+      ]
+    },
+    id: {
+      htmlLang: "id",
+      normalLabel: "Jelas!",
+      specialLabel: "Gelas!",
+      audioNormal: "id1.mp3",
+      audioSpecial: "id2.mp3",
+      soundNote: "",
+      voiceCredit: "Voice: Ondoku3.com",
+      followLabel: "Follow aku! → @piyostrike",
+      titleSub: "Balas omongan 友 dengan tepat!",
+      startBtn: "MULAI",
+      retryBtn: "MAIN LAGI",
+      shareBtn: "Bagikan ke X",
+      scorePrefix: "Runtun ",
+      swapText: "⇄ TUKAR",
+      rankTitle: "INDONESIA TOP 10",
+      rankPlaceholder: "Nama panggilan (maks 12)",
+      rankSubmit: "Kirim",
+      rankLoading: "Memuat peringkat...",
+      rankEmpty: "Belum ada rekor. Jadi #1!",
+      rankSaved: "Skor berhasil dikirim!",
+      rankNeedName: "Masukkan nama panggilan",
+      rankError: "Gagal terhubung. Coba lagi.",
+      myRankLabel: (r, t) => `Peringkatmu: #${r} / ${t}`,
+      shareRankLine: (r, t) => `Peringkat: #${r} / ${t}\n`,
+      overNormal: "Itu mah Jelas banget!",
+      overFact: "Di situ jelas Gelas!",
+      overAbsurd: "Setidaknya itu bukan Jelas, jadi ya cuma bisa bilang Gelas!",
+      timeoutTitle: "KELAMAAN!",
+      timeoutDetail: (q) => `Telat ngebales "${q}"…`,
+      wrongNormalDetail: (q) => `Tiba-tiba teriak "Gelas!" buat "${q}".`,
+      wrongSpecialDetail: (q) => `Malah nekan "Jelas!" buat "${q}".`,
+      recordLine: (s) => `Rekor: <b>${s} berturut-turut</b>`,
+      shareHead: (s) => `${s} TUKKOMI beruntun berhasil!`,
+      friendReactions: [
+        "友 ngambek terus pulang…",
+        "友 masih kelihatan kurang puas.",
+        "友 lagi senyum-senyum.",
+        "友 lumayan puas!",
+        "友 kelewat senang sampai ngamuk!",
+        "Adu mulutnya kayak episode terakhir!",
+        "友 akhirnya ngaku kalah."
+      ],
+      questions: [
+        { text: "Kena hujan tanpa payung ya basah", type: "normal" },
+        { text: "Baterai 0% pasti mati sendiri", type: "normal" },
+        { text: "Es dibiarkan pasti jadi air", type: "normal" },
+        { text: "Lampu merah ya berhenti dulu", type: "normal" },
+        { text: "Enggak ada uang ya enggak kebeli", type: "normal" },
+        { text: "Satu tambah satu biasanya dua", type: "normal" },
+        { text: "Lari terus pasti capek", type: "normal" },
+        { text: "Habis mandi badan pasti basah", type: "normal" },
+        { text: "Kena air ya pasti basah", type: "normal" },
+        { text: "Pagi datang matahari pasti terbit", type: "normal" },
+        { text: "Kalau lapar ya pengin makan", type: "normal" },
+        { text: "Dekat-dekat api ya pasti panas", type: "normal" },
+        { text: "Malam lebih gelap dari siang", type: "normal" },
+        { text: "Tahan napas lama ya sesak", type: "normal" },
+        { text: "Benda jatuh pasti ke bawah", type: "normal" },
+        { text: "Tutup mata ya enggak kelihatan", type: "normal" },
+        { text: "Angin kencang jemuran pasti terbang", type: "normal" },
+        { text: "Kaos kaki dipakai sepasang kiri kanan", type: "normal" },
+        { text: "Semalam enggak tidur hari ini ngantuk", type: "normal" },
+        { text: "Enggak sikat gigi pagi bau mulut", type: "normal" },
+        { text: "Kuah panas langsung diseruput ya melepuh", type: "normal" },
+        { text: "Habis Desember ya Januari", type: "normal" },
+        { text: "Habis Minggu ya Senin", type: "normal" },
+        { text: "Enggak colok charger ya enggak nambah", type: "normal" },
+        { text: "Sendok habis kari jadi kuning", type: "normal" },
+        { text: "Es krim kena panas ya meleleh", type: "normal" },
+        { text: "Pencet tombol tutup lift cepat nutup", type: "normal" },
+        { text: "Enggak ada sinyal ya susah chat", type: "normal" },
+        { text: "Wadah minum dari kaca atau plastik", type: "country", kind: "fact" },
+        { text: "Jatuh ke lantai langsung pecah", type: "country", kind: "fact" },
+        { text: "Teman setia teko di meja makan", type: "country", kind: "fact" },
+        { text: "Isi es teh manis pas siang bolong", type: "country", kind: "fact" },
+        { text: "Selalu ada di warung kopi", type: "country", kind: "fact" },
+        { text: "Dipakai buat tuang air putih", type: "country", kind: "fact" },
+        { text: "Kalau penuh air sering tumpah", type: "country", kind: "fact" },
+        { text: "Biasanya dicuci pakai spons sabun", type: "country", kind: "fact" },
+        { text: "Teman wajib pas makan bakso", type: "country", kind: "fact" },
+        { text: "Sering ketinggalan di meja kamar", type: "country", kind: "fact" },
+        { text: "Kalau isi air panas jangan dipegang", type: "country", kind: "fact" },
+        { text: "Ada yang pakai gagang biar enak", type: "country", kind: "fact" },
+        { text: "Benda yang muter di dasar tas", type: "country", kind: "absurd" },
+        { text: "Kerikil misterius di dalam sepatu", type: "country", kind: "absurd" },
+        { text: "Bongkahan beku di pojok kulkas", type: "country", kind: "absurd" },
+        { text: "Dipegang pas lagi capek bikin tenang", type: "country", kind: "absurd" },
+        { text: "Kata yang muter di kepala dari tadi", type: "country", kind: "absurd" },
+        { text: "Barang nyasar dari mesin cuci", type: "country", kind: "absurd" },
+        { text: "Yang nyempil di pojok bekal hari ini", type: "country", kind: "absurd" },
+        { text: "Yang dibekukan ibu di dalam kotak", type: "country", kind: "absurd" },
+        { text: "Orang yang papasan tiga kali di jalan", type: "country", kind: "absurd" },
+        { text: "Judul tugas liburan yang belum selesai", type: "country", kind: "absurd" },
+        { text: "Jawaban paling aman pas ujian nanti", type: "country", kind: "absurd" },
+        { text: "Alur obrolan ini sudah pasti ke situ", type: "country", kind: "absurd" },
+        { text: "Benda wajib biar manusia tetap hidup", type: "country", kind: "absurd" }
+      ]
+    }
+  };
+
+  const LANG_LABELS = {
+    ja: "日本語", zh: "中文", en: "EN", ko: "한국어", es: "ES", id: "ID"
+  };
+
+  function getFriendReaction(streak) {
+    const list = LOCALES[activeLang].friendReactions;
+    if (streak <= 3) return list[0];
+    if (streak <= 10) return list[1];
+    if (streak <= 15) return list[2];
+    if (streak <= 20) return list[3];
+    if (streak <= 30) return list[4];
+    if (streak <= 40) return list[5];
+    return list[6];
+  }
+
+  // ===== BGM設定 =====
+  const BGM_TRACKS = ["bgm1.mp3", "bgm2.mp3"];
+  const BGM_VOLUME = 0.28;
+
+  let bgmAudio = null;
+  let bgmMuted = false;
+  let lastBgmIndex = -1;
+  let bgmFadeTimer = null;
+
+  function pickRandomBgmIndex() {
+    if (BGM_TRACKS.length <= 1) return 0;
+    let idx = Math.floor(Math.random() * BGM_TRACKS.length);
+    if (idx === lastBgmIndex) idx = (idx + 1) % BGM_TRACKS.length;
+    lastBgmIndex = idx;
+    return idx;
+  }
+
+  function clearBgmFade() {
+    if (bgmFadeTimer) {
+      clearInterval(bgmFadeTimer);
+      bgmFadeTimer = null;
+    }
+  }
+
+  function startRandomBgmLoop() {
+    clearBgmFade();
+    const idx = pickRandomBgmIndex();
+    if (!bgmAudio) {
+      bgmAudio = new Audio();
+      bgmAudio.preload = "auto";
+      bgmAudio.loop = true;
+      bgmAudio.playsInline = true;
+    }
+    bgmAudio.src = BGM_TRACKS[idx];
+    bgmAudio.loop = true;
+    bgmAudio.currentTime = 0;
+    bgmAudio.volume = bgmMuted ? 0 : BGM_VOLUME;
+    if (!bgmMuted) bgmAudio.play().catch(() => {});
+  }
+
+  function fadeOutBgm(durationMs = 320) {
+    if (!bgmAudio || bgmAudio.paused) return;
+    clearBgmFade();
+    const startVol = bgmAudio.volume;
+    const steps = 8;
+    const intervalMs = Math.max(20, Math.floor(durationMs / steps));
+    let step = 0;
+    bgmFadeTimer = setInterval(() => {
+      step++;
+      if (!bgmAudio) { clearBgmFade(); return; }
+      bgmAudio.volume = Math.max(0, startVol * (1 - step / steps));
+      if (step >= steps) {
+        clearBgmFade();
+        bgmAudio.pause();
+        bgmAudio.volume = bgmMuted ? 0 : BGM_VOLUME;
+      }
+    }, intervalMs);
+  }
+
+  function syncBgmToggleUI() {
+    const btn = document.getElementById("bgmToggleBtn");
+    if (!btn) return;
+    btn.textContent = bgmMuted ? "BGM OFF" : "BGM ON";
+    btn.classList.toggle("muted", bgmMuted);
+    btn.setAttribute("aria-pressed", String(bgmMuted));
+  }
+
+  // ===== 音声エンジン =====
+  let audioCtx = null;
+  const buffersByLang = {};
+
+  function trimLeadingSilence(buffer, threshold = 0.015) {
+    const channelData = buffer.getChannelData(0);
+    let startOffset = 0;
+    for (let i = 0; i < channelData.length; i++) {
+      if (Math.abs(channelData[i]) > threshold) {
+        startOffset = Math.max(0, i - 160);
+        break;
+      }
+    }
+    const newLength = buffer.length - startOffset;
+    if (newLength <= 0 || startOffset === 0) return buffer;
+    const trimmed = audioCtx.createBuffer(buffer.numberOfChannels, newLength, buffer.sampleRate);
+    for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+      trimmed.getChannelData(ch).set(buffer.getChannelData(ch).subarray(startOffset));
+    }
+    return trimmed;
+  }
+
+  async function loadAudioBuffer(url) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("fetch failed");
+      const decoded = await audioCtx.decodeAudioData(await res.arrayBuffer());
+      return trimLeadingSilence(decoded);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function ensureLocaleAudio(lang) {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new Ctx();
+    }
+    if (buffersByLang[lang]) return;
+    const loc = LOCALES[lang];
+    const [normal, country] = await Promise.all([
+      loadAudioBuffer(loc.audioNormal),
+      loadAudioBuffer(loc.audioSpecial)
+    ]);
+    buffersByLang[lang] = { normal, country };
+  }
+
+  function playVoice(type) {
+    if (!audioCtx) return;
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const buf = buffersByLang[activeLang]?.[type];
+    if (buf) {
+      const src = audioCtx.createBufferSource();
+      const gain = audioCtx.createGain();
+      src.buffer = buf;
+      src.playbackRate.value = type === "country"
+        ? 1.0 + (Math.random() * 0.05)
+        : 0.97 + (Math.random() * 0.09);
+      gain.gain.value = type === "country" ? 1.25 : 0.95;
+      src.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(0);
+    } else {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type === "country" ? "sawtooth" : "triangle";
+      osc.frequency.value = type === "country" ? 520 : 280;
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.14);
+    }
+  }
+
+  // ===== DOM参照 =====
+  const appEl = document.getElementById("app");
+  const flashEl = document.getElementById("flash");
+  const speakerSvg = document.getElementById("speakerSvg");
+  const dialogueText = document.getElementById("dialogueText");
+  const timerFill = document.getElementById("timerFill");
+  const scoreDisplay = document.getElementById("scoreDisplay");
+  const bgmToggleBtn = document.getElementById("bgmToggleBtn");
+  const langGroup = document.getElementById("langGroup");
+  const slotNormal = document.getElementById("slotNormal");
+  const slotCountry = document.getElementById("slotCountry");
+  const swapNotice = document.getElementById("swapNotice");
+  const btnNormal = document.getElementById("btnNormal");
+  const btnCountry = document.getElementById("btnCountry");
+  const startOverlay = document.getElementById("startOverlay");
+  const overOverlay = document.getElementById("overOverlay");
+  const overReason = document.getElementById("overReason");
+  const overDetail = document.getElementById("overDetail");
+  const myRankBadge = document.getElementById("myRankBadge");
+  const friendReaction = document.getElementById("friendReaction");
+  const titleSub = document.getElementById("titleSub");
+  const startBtn = document.getElementById("startBtn");
+  const retryBtn = document.getElementById("retryBtn");
+  const shareBtn = document.getElementById("shareBtn");
+  const followLink = document.getElementById("followLink");
+  const soundNote = document.getElementById("soundNote");
+  const voiceCredit = document.getElementById("voiceCredit");
+  const overCredit = document.getElementById("overCredit");
+  const langNote = document.getElementById("langNote");
+  const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+
+  const rankTitle = document.getElementById("rankTitle");
+  const rankForm = document.getElementById("rankForm");
+  const rankNickname = document.getElementById("rankNickname");
+  const rankSubmitBtn = document.getElementById("rankSubmitBtn");
+  const rankStatus = document.getElementById("rankStatus");
+  const rankList = document.getElementById("rankList");
+
+  let activeLang = "ja";
+  let score = 0;
+  let normalStreak = 0;
+  let lastText = "";
+  let isSwapped = false;
+  let swapNoticeTimer = null;
+  let langNoteTimer = null;
+  let lastInputAt = 0;
+  let currentQ = null;
+  let phase = "idle";
+  let typeTimer = null;
+  let deadlineTimer = null;
+  let rafId = null;
+  let waitStart = 0;
+  let overLockTimer = null;
+  let submittedThisRun = false;
+  let myRank = null;
+  let myTotal = null;
+
+  try {
+    const savedName = localStorage.getItem(NICKNAME_STORAGE_KEY);
+    if (savedName) rankNickname.value = savedName;
+  } catch (e) {}
+
+  function getLocale() {
+    return LOCALES[activeLang];
+  }
+
+  function setLangLocked(locked) {
+    langGroup.classList.toggle("locked", locked);
+    langButtons.forEach(btn => { btn.disabled = locked; });
+  }
+
+  function updateMyRankBadge() {
+    const loc = getLocale();
+    if (myRank && myTotal) {
+      myRankBadge.textContent = loc.myRankLabel(myRank, myTotal);
+      myRankBadge.classList.remove("hidden");
+    } else {
+      myRankBadge.textContent = "";
+      myRankBadge.classList.add("hidden");
+    }
+  }
+
+  function applyLocaleUI() {
+    const loc = getLocale();
+    document.documentElement.lang = loc.htmlLang;
+    appEl.dataset.lang = activeLang;
+    btnNormal.textContent = loc.normalLabel;
+    btnCountry.textContent = loc.specialLabel;
+    titleSub.innerHTML = loc.titleSub;
+    startBtn.textContent = loc.startBtn;
+    retryBtn.textContent = loc.retryBtn;
+    shareBtn.textContent = loc.shareBtn;
+    followLink.textContent = loc.followLabel;
+    soundNote.textContent = loc.soundNote;
+    voiceCredit.textContent = loc.voiceCredit;
+    overCredit.textContent = loc.voiceCredit;
+    swapNotice.textContent = loc.swapText;
+    scoreDisplay.textContent = `${loc.scorePrefix}${score}`;
+    rankTitle.textContent = loc.rankTitle;
+    rankNickname.placeholder = loc.rankPlaceholder;
+    rankSubmitBtn.textContent = loc.rankSubmit;
+    updateMyRankBadge();
+    if (phase === "over") {
+      friendReaction.textContent = getFriendReaction(score);
+    }
+  }
+
+  // ===== ランキング通信・描画 =====
+  function renderRankingList(items) {
+    const loc = getLocale();
+    rankList.innerHTML = "";
+    if (!Array.isArray(items) || items.length === 0) {
+      const li = document.createElement("li");
+      li.className = "rank-empty";
+      li.textContent = loc.rankEmpty;
+      rankList.appendChild(li);
+      return;
+    }
+    items.forEach((row, i) => {
+      const li = document.createElement("li");
+      li.className = "rank-item";
+      if (i === 0) li.classList.add("top1");
+      else if (i === 1) li.classList.add("top2");
+      else if (i === 2) li.classList.add("top3");
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "rank-num";
+      numSpan.textContent = `${i + 1}.`;
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "rank-name";
+      nameSpan.textContent = String(row.nickname || "???");
+
+      const scoreSpan = document.createElement("span");
+      scoreSpan.className = "rank-score";
+      scoreSpan.textContent = `${row.score}`;
+
+      li.appendChild(numSpan);
+      li.appendChild(nameSpan);
+      li.appendChild(scoreSpan);
+      rankList.appendChild(li);
+    });
+  }
+
+  async function fetchRanking() {
+    const loc = getLocale();
+    const targetLang = activeLang;
+    rankList.innerHTML = `<li class="rank-empty">${loc.rankLoading}</li>`;
+    try {
+      const res = await fetch(`${RANKING_API_BASE}/ranking?lang=${encodeURIComponent(targetLang)}`);
+      if (!res.ok) throw new Error("fetch failed");
+      const data = await res.json();
+      if (activeLang === targetLang) {
+        renderRankingList(data.ranking || []);
+      }
+    } catch (e) {
+      if (activeLang === targetLang) {
+        rankList.innerHTML = `<li class="rank-empty">${loc.rankError}</li>`;
+      }
+    }
+  }
+
+  rankForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (submittedThisRun) return;
+    const loc = getLocale();
+    const nickname = rankNickname.value.trim().slice(0, 12);
+    if (!nickname) {
+      rankStatus.textContent = loc.rankNeedName;
+      rankNickname.focus();
+      return;
+    }
+
+    try {
+      localStorage.setItem(NICKNAME_STORAGE_KEY, nickname);
+    } catch (err) {}
+
+    rankSubmitBtn.disabled = true;
+    rankStatus.textContent = loc.rankLoading;
+
+    try {
+      const res = await fetch(`${RANKING_API_BASE}/score`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lang: activeLang,
+          nickname,
+          score
+        })
+      });
+      if (!res.ok) throw new Error("submit failed");
+      const data = await res.json();
+      submittedThisRun = true;
+      myRank = data.rank || null;
+      myTotal = data.total || null;
+      updateMyRankBadge();
+      rankForm.classList.add("hidden");
+      rankStatus.textContent = loc.rankSaved;
+      renderRankingList(data.ranking || []);
+    } catch (err) {
+      rankSubmitBtn.disabled = false;
+      rankStatus.textContent = loc.rankError;
+    }
+  });
+
+  function getAnswerWindow() { return Math.max(1150, 3000 - score * 45); }
+  function getTypeInterval() { return Math.max(20, 44 - score * 0.7); }
+
+  function setLanguage(lang) {
+    if (phase !== "idle" && phase !== "over") return;
+    if (langNoteTimer) clearTimeout(langNoteTimer);
+    if (!LOCALES[lang]) {
+      langNote.textContent = `${LANG_LABELS[lang]} は準備中です`;
+      langNoteTimer = setTimeout(() => { langNote.textContent = ""; }, 2200);
+      return;
+    }
+    activeLang = lang;
+    langButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+    langNote.textContent = "";
+    stopTimers();
+    speakerSvg.classList.remove("talking", "urgent");
+    applyLocaleUI();
+    if (phase === "over") {
+      fetchRanking();
+    }
+  }
+
+  function applyButtonOrder(swapped, showBadge = false) {
+    isSwapped = swapped;
+    slotNormal.classList.toggle("swapped", swapped);
+    slotCountry.classList.toggle("swapped", !swapped);
+    if (showBadge) {
+      swapNotice.classList.add("show");
+      if (swapNoticeTimer) clearTimeout(swapNoticeTimer);
+      swapNoticeTimer = setTimeout(() => swapNotice.classList.remove("show"), 650);
+    }
+  }
+
+  function maybeSwapButtons() {
+    if (score < 20) { applyButtonOrder(false, false); return; }
+    const swapProb = Math.min(0.45, 0.22 + (score - 20) * 0.015);
+    if (Math.random() < swapProb) applyButtonOrder(!isSwapped, true);
+  }
+
+  function triggerShake(strong = false) {
+    appEl.classList.remove("shake", "shake-strong");
+    void appEl.offsetWidth;
+    appEl.classList.add(strong ? "shake-strong" : "shake");
+  }
+
+  function triggerFlash() {
+    flashEl.classList.remove("active");
+    void flashEl.offsetWidth;
+    flashEl.classList.add("active");
+  }
+
+  function pickNextQuestion() {
+    const questions = getLocale().questions;
+    let wantType = "normal";
+    if (score >= 2) {
+      const chance = Math.min(0.45, 0.14 + normalStreak * 0.08);
+      if (Math.random() < chance) wantType = "country";
+    }
+    const pool = questions.filter(q => q.type === wantType && q.text !== lastText);
+    const candidates = pool.length ? pool : questions.filter(q => q.type === wantType);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    lastText = chosen.text;
+    return chosen;
+  }
+
+  function stopTimers() {
+    if (typeTimer) clearInterval(typeTimer);
+    if (deadlineTimer) clearTimeout(deadlineTimer);
+    if (rafId) cancelAnimationFrame(rafId);
+    typeTimer = null;
+    deadlineTimer = null;
+    rafId = null;
+  }
+
+  function nextTurn() {
+    stopTimers();
+    maybeSwapButtons();
+    currentQ = pickNextQuestion();
+    dialogueText.textContent = "";
+    timerFill.style.transform = "scaleX(1)";
+    timerFill.classList.remove("low");
+    btnNormal.disabled = false;
+    btnCountry.disabled = false;
+
+    phase = "typing";
+    speakerSvg.classList.add("talking");
+    speakerSvg.classList.remove("urgent");
+
+    const windowMs = getAnswerWindow();
+    startCountdown(windowMs);
+
+    let idx = 0;
+    const text = currentQ.text;
+    const speedMs = getTypeInterval();
+    typeTimer = setInterval(() => {
+      idx++;
+      dialogueText.textContent = text.slice(0, idx);
+      if (idx >= text.length) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+        speakerSvg.classList.remove("talking");
+        speakerSvg.classList.add("urgent");
+      }
+    }, speedMs);
+  }
+
+  function startCountdown(windowMs) {
+    waitStart = performance.now();
+    function updateBar() {
+      if (phase === "over" || phase === "idle") return;
+      const elapsed = performance.now() - waitStart;
+      const remain = Math.max(0, 1 - elapsed / windowMs);
+      timerFill.style.transform = `scaleX(${remain})`;
+      if (remain < 0.35) timerFill.classList.add("low");
+      if (elapsed < windowMs) rafId = requestAnimationFrame(updateBar);
+    }
+    rafId = requestAnimationFrame(updateBar);
+
+    deadlineTimer = setTimeout(() => {
+      const loc = getLocale();
+      gameOver(loc.timeoutTitle, loc.timeoutDetail(currentQ.text));
+    }, windowMs);
+  }
+
+  function handleAnswer(selected) {
+    if (phase !== "typing" && phase !== "waiting") return;
+    const loc = getLocale();
+    playVoice(selected);
+    stopTimers();
+    speakerSvg.classList.remove("talking", "urgent");
+
+    if (selected === currentQ.type) {
+      score++;
+      scoreDisplay.textContent = `${loc.scorePrefix}${score}`;
+      if (selected === "country") {
+        normalStreak = 0;
+        triggerShake(true);
+        triggerFlash();
+      } else {
+        normalStreak++;
+        triggerShake(false);
+      }
+      btnNormal.disabled = true;
+      btnCountry.disabled = true;
+      setTimeout(() => { if (phase !== "over") nextTurn(); }, 260);
+    } else {
+      triggerShake(true);
+      triggerFlash();
+      if (currentQ.type === "country") {
+        const reason = currentQ.kind === "fact" ? loc.overFact : loc.overAbsurd;
+        gameOver(reason, loc.wrongSpecialDetail(currentQ.text));
+      } else {
+        gameOver(loc.overNormal, loc.wrongNormalDetail(currentQ.text));
+      }
+    }
+  }
+
+  function gameOver(reason, detail) {
+    const loc = getLocale();
+    phase = "over";
+    stopTimers();
+    fadeOutBgm(320);
+    speakerSvg.classList.remove("talking", "urgent");
+    btnNormal.disabled = true;
+    btnCountry.disabled = true;
+    setLangLocked(false);
+
+    submittedThisRun = false;
+    myRank = null;
+    myTotal = null;
+    updateMyRankBadge();
+
+    overReason.textContent = reason;
+    overDetail.innerHTML = `${detail}<br>${loc.recordLine(score)}`;
+    friendReaction.textContent = getFriendReaction(score);
+
+    rankStatus.textContent = "";
+    rankSubmitBtn.disabled = false;
+    if (score >= 1) {
+      rankForm.classList.remove("hidden");
+    } else {
+      rankForm.classList.add("hidden");
+    }
+
+    retryBtn.disabled = true;
+    shareBtn.disabled = true;
+    overOverlay.scrollTop = 0;
+    overOverlay.classList.remove("hidden");
+    fetchRanking();
+
+    if (overLockTimer) clearTimeout(overLockTimer);
+    overLockTimer = setTimeout(() => {
+      retryBtn.disabled = false;
+      shareBtn.disabled = false;
+    }, 800);
+  }
+
+  async function startGame() {
+    await ensureLocaleAudio(activeLang);
+    if (audioCtx && audioCtx.state === "suspended") await audioCtx.resume();
+
+    score = 0;
+    normalStreak = 0;
+    lastText = "";
+    submittedThisRun = false;
+    myRank = null;
+    myTotal = null;
+    updateMyRankBadge();
+    langNote.textContent = "";
+    applyButtonOrder(false, false);
+    swapNotice.classList.remove("show");
+    applyLocaleUI();
+    startOverlay.classList.add("hidden");
+    overOverlay.classList.add("hidden");
+    setLangLocked(true);
+
+    startRandomBgmLoop();
+    nextTurn();
+  }
+
+  function bindChoiceButton(btn, type) {
+    btn.addEventListener("pointerdown", (e) => {
+      if (btn.disabled) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastInputAt < 90) return;
+      lastInputAt = now;
+      handleAnswer(type);
+    });
+    btn.addEventListener("click", (e) => { e.preventDefault(); });
+  }
+
+  bgmToggleBtn.addEventListener("click", () => {
+    bgmMuted = !bgmMuted;
+    syncBgmToggleUI();
+    if (!bgmAudio) return;
+    if (bgmMuted) {
+      clearBgmFade();
+      bgmAudio.volume = 0;
+      bgmAudio.pause();
+    } else {
+      clearBgmFade();
+      bgmAudio.volume = BGM_VOLUME;
+      if (phase === "typing" || phase === "waiting") bgmAudio.play().catch(() => {});
+    }
+  });
+
+  langButtons.forEach(btn => {
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+  });
+  bindChoiceButton(btnNormal, "normal");
+  bindChoiceButton(btnCountry, "country");
+  startBtn.addEventListener("click", startGame);
+  retryBtn.addEventListener("click", startGame);
+
+  shareBtn.addEventListener("click", () => {
+    if (shareBtn.disabled) return;
+    const loc = getLocale();
+    const gameUrl = "https://gstrikest.github.io/tukkomi/";
+    const rankLine = (myRank && myTotal) ? loc.shareRankLine(myRank, myTotal) : "";
+    const text = `${loc.shareHead(score)}\n${rankLine}${getFriendReaction(score)}\n#TUKKOMI\n${gameUrl}`;
+    const url = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank");
+  });
+
+  syncBgmToggleUI();
+  setLangLocked(false);
+  applyLocaleUI();
+})();
+</script>
 </body>
 </html>

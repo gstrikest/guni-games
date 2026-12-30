@@ -17,6 +17,7 @@
       --card-3: #ffbe0b; /* NAMI: イエロー */
       --card-4: #7c5cff; /* SAVE THE FOOD: パープル */
       --card-5: #2b8cff; /* 42: スカイブルー */
+      --card-6: #ff7a2f; /* TUKKOMI: オレンジ */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -111,6 +112,7 @@
     .card-3 .badge { background: #fff0b3; }
     .card-4 .badge { background: #e4dcff; }
     .card-5 .badge { background: #d6eaff; }
+    .card-6 .badge { background: #ffe0cc; }
 
     .card h2 {
       font-size: 1.35rem;
@@ -141,6 +143,7 @@
     .card-3 .play-btn { background: var(--card-3); }
     .card-4 .play-btn { background: var(--card-4); color: #fff; }
     .card-5 .play-btn { background: var(--card-5); color: #fff; }
+    .card-6 .play-btn { background: var(--card-6); color: #fff; }
 
     .play-btn:active {
       transform: translate(2px, 2px);
@@ -213,6 +216,14 @@
           <p>紙を42回折って月に届くゲーム</p>
         </div>
         <a class="play-btn" href="https://gstrikest.github.io/42/">あそぶ</a>
+      </article>
+      <article class="card card-6">
+        <div>
+          <span class="badge">反射・ツッコミ</span>
+          <h2>TUKKOMI</h2>
+          <p>友のボケに素早くツッコむ。多言語対応</p>
+        </div>
+        <a class="play-btn" href="https://gstrikest.github.io/tukkomi/">あそぶ</a>
       </article>
     </main>
     <footer><a href="https://x.com/piyostrike" target="_blank" rel="noopener">@piyostrike</a></footer>
